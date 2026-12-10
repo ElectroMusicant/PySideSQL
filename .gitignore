@@ -1,0 +1,29 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+env/
+build/
+dist/
+wheels/
+*.egg-info
+
+# JB PyCharm metadata
+.idea/
+
+# Vim swap file
+*.swp
+
+# Builds
+dist/
+
+# Virtual environments
+.env
+.venv
+venv
+
+# Git metadata contents
+.git
+
+# Other metadata
+*.lock
+.python-version

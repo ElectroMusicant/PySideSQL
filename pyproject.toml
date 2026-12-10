@@ -1,0 +1,14 @@
+[project]
+name = "pysidesql"
+version = "0.0.1"
+description = "Educational PySide6 project for PostgreSQL database client accessing"
+readme = "README.md"
+authors = [
+    { name = "Emil Eyupov", email = "emil.eyupov@yandex.ru" }
+]
+requires-python = ">=3.9,<3.13"
+dependencies = ["pyside6>=6.8"]
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0", "pyside6>=6.8"]
+build-backend = "uv_build"
