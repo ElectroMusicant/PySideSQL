@@ -21,9 +21,6 @@ dist/
 .venv
 venv
 
-# Git metadata contents
-.git
-
 # Other metadata
 *.lock
 .python-version
