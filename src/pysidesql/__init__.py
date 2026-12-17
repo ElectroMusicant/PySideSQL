@@ -22,6 +22,11 @@ async def main(app: QApplication):
         exception_dialog.setText(msg)
         exception_dialog.exec()
 
+    def on_query_failed(msg, exc_type):
+        exception_dialog.setWindowTitle(f"Query failure '{exc_type}'")
+        exception_dialog.setText(msg)
+        exception_dialog.exec()
+
     def on_ready():
         asyncio.ensure_future(Connection.fetch_schema())
         win.connection_ready.emit()
@@ -37,6 +42,7 @@ async def main(app: QApplication):
     Connection.db_events.pool_failed.connect(on_failed)
     Connection.db_events.pool_ready.connect(on_ready)
     Connection.db_events.pool_closed.connect(on_closed)
+    Connection.query_events.query_failed.connect(on_query_failed)
     Connection.query_events.schema_list.connect(win.table_list.load_schema)
 
 

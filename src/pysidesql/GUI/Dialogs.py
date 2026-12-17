@@ -113,3 +113,44 @@ class ConnectionDialog(QDialog):
             "password": self.password_edit.text(),
             "database": self.database_edit.text().strip(),
         }
+
+class RowEditDialog(QDialog):
+    """Edit one row of a table.
+
+    columns: column names to show as fields
+    values:  optional dict pre-filling the fields (for UPDATE)
+    title:   window title
+    """
+
+    def __init__(
+        self,
+        columns: list[str],
+        values: dict | None = None,
+        title: str = "Edit row",
+        parent=None,
+    ):
+        super().__init__(parent)
+        self.setWindowTitle(title)
+        self.setModal(True)
+        self.setMinimumWidth(360)
+        self._edits: dict[str, QLineEdit] = {}
+
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+        for col in columns:
+            edit = QLineEdit()
+            if values and col in values and values[col] is not None:
+                edit.setText(str(values[col]))
+            self._edits[col] = edit
+            form.addRow(QLabel(f"{col}:"), edit)
+        layout.addLayout(form)
+
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        )
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def values(self) -> dict[str, str]:
+        return {col: edit.text() for col, edit in self._edits.items()}

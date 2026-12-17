@@ -1,6 +1,6 @@
 [project]
 name = "pysidesql"
-version = "0.0.1"
+version = "0.0.2"
 description = "Educational PySide6 project for PostgreSQL database client accessing"
 readme = "README.md"
 authors = [
